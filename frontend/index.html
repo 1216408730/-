@@ -1,0 +1,269 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>智能家居设备管理与能耗优化平台</title>
+  <link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body>
+<div id="app" v-cloak>
+  <!-- 登录 -->
+  <div v-if="!token" class="login-wrap">
+    <div class="login-card">
+      <div class="brand">
+        <div class="logo">智</div>
+        <h1>智能家居能耗优化平台</h1>
+        <p>设备管理 · 能耗分析 · 节能建议</p>
+      </div>
+      <label>用户名</label>
+      <input v-model="loginForm.username" @keyup.enter="login" placeholder="demo" />
+      <label>密码</label>
+      <input v-model="loginForm.password" type="password" @keyup.enter="login" placeholder="demo123" />
+      <button class="btn primary block" :disabled="loading" @click="login">
+        {{ loading ? '登录中…' : '登 录' }}
+      </button>
+      <p class="hint">演示账号：demo / demo123</p>
+      <p class="err" v-if="loginError">{{ loginError }}</p>
+    </div>
+  </div>
+
+  <!-- 主界面 -->
+  <div v-else class="shell">
+    <aside class="sidebar">
+      <div class="side-brand"><span class="logo small">智</span> 智慧能耗</div>
+      <nav>
+        <a v-for="item in menus" :key="item.key" :class="{active: page===item.key}" @click="go(item.key)">
+          <span class="ico">{{ item.icon }}</span>{{ item.name }}
+        </a>
+      </nav>
+      <div class="side-foot">
+        <div class="user">{{ user.display_name || user.username }}</div>
+        <button class="btn ghost small" @click="logout">退出</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2>{{ pageTitle }}</h2>
+          <p class="sub" v-if="currentHome">{{ currentHome.name }} · {{ currentHome.address || '未填写地址' }}</p>
+        </div>
+        <div class="actions">
+          <button class="btn ghost" @click="simulate" :disabled="loading">推进模拟数据</button>
+          <button class="btn primary" @click="scanAlerts" :disabled="loading">扫描异常</button>
+        </div>
+      </header>
+
+      <!-- 概览 -->
+      <section v-if="page==='dashboard'" class="grid">
+        <div class="cards">
+          <div class="card stat">
+            <span class="label">今日用电</span>
+            <strong>{{ fmt(dash.today_kwh, 2) }} <small>kWh</small></strong>
+            <span class="delta">￥{{ fmt(dash.today_cost, 2) }}</span>
+          </div>
+          <div class="card stat">
+            <span class="label">近 7 天</span>
+            <strong>{{ fmt(dash.week_kwh, 1) }} <small>kWh</small></strong>
+            <span class="delta">￥{{ fmt(dash.week_cost, 2) }}</span>
+          </div>
+          <div class="card stat">
+            <span class="label">设备在线</span>
+            <strong>{{ dash.online_devices }}<small>/{{ dash.total_devices }}</small></strong>
+            <span class="delta">运行中 {{ dash.active_devices }} 台</span>
+          </div>
+          <div class="card stat">
+            <span class="label">待处理告警</span>
+            <strong :class="{danger: dash.open_alerts>0}">{{ dash.open_alerts }}</strong>
+            <span class="delta">节能建议 {{ dash.suggestions }} 条</span>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="card-head"><h3>24 小时平均功率</h3><span class="tag">单位：W</span></div>
+          <div ref="powerChart" class="chart"></div>
+        </div>
+
+        <div class="two-col">
+          <div class="card chart-card">
+            <div class="card-head"><h3>设备能耗 Top5</h3><span class="tag">近 7 天 kWh</span></div>
+            <div ref="rankChart" class="chart short"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>节能潜力</h3></div>
+            <p class="big-num">￥{{ fmt(dash.potential_saving_cost, 2) }}</p>
+            <p class="muted">采纳全部建议后，每周预计节省</p>
+            <button class="btn primary block" @click="go('optimizations')">查看 {{ dash.suggestions }} 条建议</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 设备 -->
+      <section v-if="page==='devices'">
+        <div class="toolbar">
+          <select v-model="filters.room">
+            <option value="">全部房间</option>
+            <option v-for="r in rooms" :key="r.id" :value="r.id">{{ r.name }}</option>
+          </select>
+          <select v-model="filters.type">
+            <option value="">全部类型</option>
+            <option v-for="(label, key) in typeLabels" :key="key" :value="key">{{ label }}</option>
+          </select>
+          <button class="btn primary" @click="showAdd=true">+ 添加设备</button>
+        </div>
+        <div class="card">
+          <table class="table">
+            <thead>
+              <tr><th>设备</th><th>类型</th><th>房间</th><th>额定功率</th><th>状态</th><th class="right">操作</th></tr>
+            </thead>
+            <tbody>
+              <tr v-for="d in filteredDevices" :key="d.id">
+                <td><a class="link" @click="openDevice(d)">{{ d.name }}</a></td>
+                <td>{{ typeLabels[d.type] || d.type }}</td>
+                <td>{{ roomName(d.room_id) }}</td>
+                <td>{{ d.rated_power_w }} W</td>
+                <td>
+                  <span class="dot" :class="d.is_online ? 'on' : 'off'"></span>
+                  {{ d.is_online ? (d.is_on ? '运行中' : '待机') : '离线' }}
+                </td>
+                <td class="right">
+                  <button class="btn small" :disabled="!d.controllable || !d.is_online"
+                          @click="toggle(d, !d.is_on)">{{ d.is_on ? '关闭' : '开启' }}</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="empty" v-if="!filteredDevices.length">暂无设备</p>
+        </div>
+      </section>
+
+      <!-- 能耗 -->
+      <section v-if="page==='energy'" class="grid">
+        <div class="toolbar">
+          <button class="btn" :class="{primary: days===7}" @click="loadEnergy(7)">近 7 天</button>
+          <button class="btn" :class="{primary: days===30}" @click="loadEnergy(30)">近 30 天</button>
+        </div>
+        <div class="cards">
+          <div class="card stat"><span class="label">总用电</span><strong>{{ fmt(summary.total_kwh, 1) }} <small>kWh</small></strong></div>
+          <div class="card stat"><span class="label">总费用</span><strong>￥{{ fmt(summary.total_cost, 2) }}</strong></div>
+          <div class="card stat"><span class="label">峰时用电</span><strong>{{ fmt(summary.peak_hour_kwh, 1) }} <small>kWh</small></strong></div>
+          <div class="card stat"><span class="label">谷时用电</span><strong>{{ fmt(summary.valley_hour_kwh, 1) }} <small>kWh</small></strong></div>
+        </div>
+        <div class="two-col">
+          <div class="card chart-card">
+            <div class="card-head"><h3>每日用电</h3><span class="tag">kWh</span></div>
+            <div ref="dailyChart" class="chart"></div>
+          </div>
+          <div class="card chart-card">
+            <div class="card-head"><h3>设备占比</h3><span class="tag">{{ days }} 天</span></div>
+            <div ref="pieChart" class="chart"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>房间用电</h3></div>
+          <table class="table">
+            <thead><tr><th>房间</th><th>用电量</th><th>费用</th></tr></thead>
+            <tbody>
+              <tr v-for="r in summary.by_room" :key="r.room_id">
+                <td>{{ r.name }}</td><td>{{ fmt(r.energy_kwh, 2) }} kWh</td><td>￥{{ fmt(r.cost, 2) }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 告警 -->
+      <section v-if="page==='alerts'">
+        <div class="toolbar">
+          <button class="btn" :class="{primary: alertFilter==='open'}" @click="loadAlerts('open')">未处理</button>
+          <button class="btn" :class="{primary: alertFilter==='all'}" @click="loadAlerts('all')">全部</button>
+        </div>
+        <div class="card">
+          <div v-for="a in alerts" :key="a.id" class="alert-row" :class="a.severity">
+            <div class="alert-main">
+              <span class="badge" :class="a.severity">{{ severityLabel(a.severity) }}</span>
+              <strong>{{ a.message }}</strong>
+              <p class="muted">{{ a.device_name }} · {{ a.created_at }} · 类型：{{ alertTypeLabel(a.type) }}</p>
+            </div>
+            <button v-if="!a.resolved" class="btn small" @click="resolve(a)">标记已处理</button>
+            <span v-else class="muted">已处理</span>
+          </div>
+          <p class="empty" v-if="!alerts.length">暂无告警，一切正常</p>
+        </div>
+      </section>
+
+      <!-- 优化建议 -->
+      <section v-if="page==='optimizations'">
+        <div class="toolbar">
+          <button class="btn primary" @click="generateOpts" :disabled="loading">重新生成建议</button>
+          <span class="muted">共 {{ opts.length }} 条，预计每周节省 ￥{{ fmt(totalSaving, 2) }}</span>
+        </div>
+        <div class="opt-grid">
+          <div v-for="o in opts" :key="o.id" class="card opt" :class="o.status">
+            <div class="opt-head">
+              <span class="badge type">{{ optTypeLabel(o.type) }}</span>
+              <span class="save">省 ￥{{ fmt(o.estimated_saving_cost, 2) }}/周</span>
+            </div>
+            <h4>{{ o.title }}</h4>
+            <p class="muted">{{ o.description }}</p>
+            <div class="opt-foot">
+              <span class="muted">{{ fmt(o.estimated_saving_kwh, 2) }} kWh/周</span>
+              <span v-if="o.status==='new'">
+                <button class="btn small primary" @click="setOpt(o,'applied')">采纳</button>
+                <button class="btn small" @click="setOpt(o,'dismissed')">忽略</button>
+              </span>
+              <span v-else class="badge" :class="o.status">{{ o.status==='applied'?'已采纳':'已忽略' }}</span>
+            </div>
+          </div>
+        </div>
+        <p class="empty" v-if="!opts.length">暂无建议，点击“重新生成建议”</p>
+      </section>
+    </main>
+
+    <!-- 添加设备弹窗 -->
+    <div class="modal-mask" v-if="showAdd" @click.self="showAdd=false">
+      <div class="modal">
+        <h3>添加设备</h3>
+        <label>名称</label><input v-model="newDevice.name" placeholder="如：主卧空调" />
+        <label>类型</label>
+        <select v-model="newDevice.type">
+          <option v-for="(label,key) in typeLabels" :key="key" :value="key">{{ label }}</option>
+        </select>
+        <label>房间</label>
+        <select v-model="newDevice.room_id">
+          <option :value="null">未分配</option>
+          <option v-for="r in rooms" :key="r.id" :value="r.id">{{ r.name }}</option>
+        </select>
+        <div class="row">
+          <div><label>额定功率(W)</label><input type="number" v-model.number="newDevice.rated_power_w" /></div>
+          <div><label>待机功率(W)</label><input type="number" v-model.number="newDevice.standby_power_w" /></div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn ghost" @click="showAdd=false">取消</button>
+          <button class="btn primary" @click="addDevice">保存</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 设备详情 -->
+    <div class="modal-mask" v-if="detail" @click.self="detail=null">
+      <div class="modal wide">
+        <h3>{{ detail.name }}</h3>
+        <p class="muted">{{ typeLabels[detail.type] }} · {{ roomName(detail.room_id) }} · 额定 {{ detail.rated_power_w }}W</p>
+        <div ref="detailChart" class="chart"></div>
+        <div class="modal-actions"><button class="btn" @click="detail=null">关闭</button></div>
+      </div>
+    </div>
+
+    <div class="toast" v-if="toast">{{ toast }}</div>
+  </div>
+</div>
+<script src="/vendor/vue.global.prod.js"></script>
+<script src="/vendor/echarts.min.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>
+
+

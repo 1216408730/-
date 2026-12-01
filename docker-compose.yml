@@ -1,0 +1,12 @@
+services:
+  api:
+    build: .
+    container_name: smart-home-platform
+    ports:
+      - "8000:8000"
+    environment:
+      - JWT_SECRET=change-me-in-production
+      - DATABASE_URL=sqlite:////app/backend/data/app.db
+    volumes:
+      - ./backend/data:/app/backend/data
+    restart: unless-stopped

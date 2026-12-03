@@ -55,5 +55,9 @@ echo [4/4] Starting server...
 echo     Web : http://127.0.0.1:%PORT%
 echo     Docs: http://127.0.0.1:%PORT%/docs
 echo     Demo account: demo / demo123
+echo     Press Ctrl+C to stop
+
+if not defined NO_BROWSER start "" powershell -NoProfile -WindowStyle Hidden -Command "Start-Sleep -Seconds 3; Start-Process 'http://127.0.0.1:%PORT%'"
+
 cd backend
 "%VENV%\Scripts\python.exe" -m uvicorn app.main:app --host 127.0.0.1 --port %PORT%

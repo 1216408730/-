@@ -18,5 +18,5 @@ if not exist "%VENV%\Scripts\python.exe" (
 echo Starting: http://127.0.0.1:%PORT%
 echo Docs    : http://127.0.0.1:%PORT%/docs
 echo Account : demo / demo123
-start "" http://127.0.0.1:%PORT%
+if not defined NO_BROWSER start "" powershell -NoProfile -WindowStyle Hidden -Command "Start-Sleep -Seconds 3; Start-Process 'http://127.0.0.1:%PORT%'"
 "%VENV%\Scripts\python.exe" -m uvicorn app.main:app --host 127.0.0.1 --port %PORT%

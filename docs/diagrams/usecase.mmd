@@ -1,0 +1,28 @@
+flowchart LR
+    U(("家庭用户\nUser"))
+    A(("家庭管理员\nAdmin"))
+    S(("演示人员\nStaff"))
+    UC1(["UC-01 登录"])
+    UC2(["UC-02 管理家庭与房间"])
+    UC3(["UC-03 管理设备"])
+    UC4(["UC-04 远程开关设备"])
+    UC5(["UC-05 查看设备遥测"])
+    UC6(["UC-06 查看能耗统计"])
+    UC7(["UC-07 查看与处理告警"])
+    UC8(["UC-08 生成节能建议"])
+    UC9(["UC-09 推进模拟数据"])
+    U --- UC1
+    U --- UC4
+    U --- UC5
+    U --- UC6
+    U --- UC7
+    U --- UC8
+    A --- UC2
+    A --- UC3
+    A --- UC7
+    S --- UC9
+    UC8 -. "include" .-> UC6
+    UC7 -. "extend" .-> UC8
+    style U fill:#e3f2fd,stroke:#1565c0
+    style A fill:#e3f2fd,stroke:#1565c0
+    style S fill:#f3e5f5,stroke:#6a1b9a

@@ -1,0 +1,16 @@
+sequenceDiagram
+    actor U as 用户
+    participant V as 前端
+    participant A as 设备接口
+    participant D as 数据库
+    U->>V: 点击"开启"
+    V->>A: POST /api/devices/{id}/toggle
+    A->>D: 查询设备并校验归属
+    alt 设备离线或不可控
+        A-->>V: 400 错误信息
+        V-->>U: 提示"设备离线，无法控制"
+    else 状态正常
+        A->>D: 更新 is_on 并提交
+        A-->>V: 返回最新设备
+        V-->>U: 状态显示为"运行中"
+    end

@@ -1,0 +1,63 @@
+classDiagram
+    direction LR
+    class User {
+        +int id
+        +str username
+        +str password_hash
+        +str role
+    }
+    class Home {
+        +int id
+        +str name
+        +str address
+        +float area_m2
+    }
+    class Room {
+        +int id
+        +str name
+        +int floor
+    }
+    class Device {
+        +int id
+        +str name
+        +str type
+        +float rated_power_w
+        +float standby_power_w
+        +bool is_online
+        +bool is_on
+        +bool controllable
+    }
+    class Telemetry {
+        +int id
+        +datetime ts
+        +float power_w
+        +float energy_kwh
+    }
+    class Alert {
+        +int id
+        +str type
+        +str severity
+        +str message
+        +bool resolved
+    }
+    class Optimization {
+        +int id
+        +str type
+        +str title
+        +float estimated_saving_cost
+        +str status
+    }
+    class Tariff {
+        +str name
+        +int start_hour
+        +int end_hour
+        +float price_per_kwh
+    }
+    User "1" --> "*" Home
+    Home "1" --> "*" Room
+    Home "1" --> "*" Device
+    Room "0..1" --> "*" Device
+    Device "1" --> "*" Telemetry
+    Home "1" --> "*" Alert
+    Device "0..1" --> "*" Alert
+    Home "1" --> "*" Optimization

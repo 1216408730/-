@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant V as 前端
+    participant O as 建议接口
+    participant R as 规则引擎
+    participant D as 数据库
+    V->>O: POST /optimizations/generate
+    O->>R: generate(home_id, days=7)
+    R->>D: 读取近 7 天遥测
+    R->>R: 规则1 峰谷转移
+    R->>R: 规则2 待机功耗
+    R->>R: 规则3 高耗能设备
+    R->>R: 规则4 定时策略
+    R->>D: 删除旧建议，写入新建议
+    R-->>O: 建议列表
+    O-->>V: 按预计节省费用降序返回

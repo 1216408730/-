@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant V as 前端
+    participant E as 能耗接口
+    participant S as 统计服务
+    participant D as 数据库
+    V->>E: GET /energy/summary?days=7
+    E->>S: summarize(home_id, days)
+    S->>D: 查询近 7 天遥测
+    D-->>S: 遥测记录集合
+    loop 逐条累计
+        S->>S: 累计电量与费用、按设备/房间/日/小时分组
+    end
+    S-->>E: 能耗汇总对象
+    E-->>V: JSON 响应
+    V->>V: 渲染柱状图、饼图与房间表

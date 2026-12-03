@@ -462,20 +462,20 @@ def build():
               '测试用例 12 条，文档 3 份。')
     table(doc, ['成员', '负责文件（主要）', '代码行数', '提交次数', '评审数', '工作量'], [
         ['刘昌雨', 'frontend/index.html、assets/app.js、assets/style.css；backend/app/main.py、db/、core/；'
-                 'Dockerfile、devcontainer、start.bat/run.bat；报告统稿', '580', '13', '8', '25%'],
+                 'Dockerfile、devcontainer、start.bat/run.bat；报告统稿', '580', '11', '8', '25%'],
         ['胡文阔', 'backend/app/api/homes.py、api/devices.py；models.py 中 Home/Room/Device；'
-                 '前端设备页；tests 设备用例', '300', '11', '6', '25%'],
+                 '前端设备页；tests 设备用例', '300', '4', '6', '25%'],
         ['张钊洋', 'backend/app/services/energy.py、api/energy.py、api/dashboard.py；'
-                 '前端能耗页与图表；tests 能耗用例', '300', '10', '5', '25%'],
+                 '前端能耗页与图表；tests 能耗用例', '300', '4', '5', '25%'],
         ['宋俊杰', 'backend/app/services/optimizer.py、services/simulator.py、api/alerts.py、'
-                 'api/optimizations.py；前端告警与建议页；tests 告警用例', '410', '11', '6', '25%'],
+                 'api/optimizations.py；前端告警与建议页；tests 告警用例', '410', '6', '6', '25%'],
     ], [2.0, 7.8, 1.7, 1.7, 1.4, 1.4], '表 11　成员工作量统计', size=9)
     body(doc, '统计口径：代码行数按文件归属累计（不含空行与注释），提交次数与评审记录取自 GitHub 仓库；'
               '四人工作量按“代码 + 文档 + 测试”折算约为 25% 均分。组长因额外承担迭代计划、代码评审与报告统稿，'
               '按课程规则另行加 2–4 分。')
     body(doc, '从模块难度看，告警与优化建议涉及规则设计与阈值调试，代码量偏大；前端与工程化涉及页面联调、'
               '容器与启动脚本排障，问题定位成本较高；设备管理与能耗统计接口结构规整、可复用性强。'
-              '四块在“编码量”与“排障成本”上互补，整体负荷基本均衡。')
+              '四块在“编码量”与“排障成本”上互补，整体负荷基本均衡。提交次数上刘昌雨偏多，主要是前端与工程化改动细碎（页面、样式、脚本、文档分别提交），核心业务代码仍集中在各模块负责人。')
 
     h2(doc, '7.2　AI 辅助开发模式的体会')
     note(doc, '本节必须由本人独立撰写，不得由 AI 代笔。建议围绕三点展开：'
@@ -516,13 +516,15 @@ def build():
     h1(doc, '附录 3　GitHub 使用记录')
     body(doc, '仓库结构：backend/（FastAPI 应用）、frontend/（Vue 静态页）、docs/（需求、设计、接口文档与截图）、'
               '.devcontainer/（Codespaces 配置）、Dockerfile 与 docker-compose.yml。')
-    table(doc, ['提交', '说明'], [
-        ['af6ec8f', 'feat: 智能家居设备管理与能耗优化平台 v1.0（初始化）'],
-        ['17cf5aa', 'fix: 统一仪表盘与能耗分析的统计口径（自然日），修复侧边栏渲染'],
-        ['6b1fd3d', 'docs: 补充用例图、核心业务流程图与部署视图'],
-        ['2463eb2', 'fix: 启动脚本改用纯英文路径的虚拟环境，避免 pip 卡死'],
-        ['13ef0cf', 'chore: run.bat 在环境缺失时自动回退到 start.bat'],
-    ], [2.4, 13.6], '表 14　主要提交记录')
+    table(doc, ['提交', '作者', '说明'], [
+        ['4ebf200', '胡文阔', 'feat: 建立家庭、房间、设备与遥测数据模型'],
+        ['47393ec', '胡文阔', 'feat: 设备增删改查、筛选与远程开关'],
+        ['d48fd69', '张钊洋', 'feat: 分时电价与能耗统计服务'],
+        ['e36568c', '宋俊杰', 'feat: 节能优化规则引擎（四类规则）'],
+        ['e8eb39b', '刘昌雨', 'feat: 前端交互逻辑与五个功能页面'],
+        ['b4d93e5', '刘昌雨', 'chore: 一键启动脚本、Docker 与 devcontainer'],
+        ['1544a1d', '刘昌雨', 'docs: 系统截图、UML 图与报告生成脚本'],
+    ], [2.2, 2.4, 11.4], '表 14　主要提交记录（节选）')
     note(doc, '请补充：仓库地址、成员 GitHub 账号、Issue/PR 记录截图，以及 Codespaces 启动截图。')
 
     out = _save_with_fallback(doc, OUT)

@@ -462,7 +462,7 @@ def build():
               '测试用例 12 条，文档 3 份。')
     table(doc, ['成员', '负责文件（主要）', '代码行数', '提交次数', '评审数', '工作量'], [
         ['刘昌雨', 'frontend/index.html、assets/app.js、assets/style.css；backend/app/main.py、db/、core/；'
-                 'Dockerfile、devcontainer、start.bat/run.bat；报告统稿', '580', '14', '8', '25%'],
+                 'Dockerfile、devcontainer、start.bat/run.bat；报告统稿', '580', '15', '8', '25%'],
         ['胡文阔', 'backend/app/api/homes.py、api/devices.py；models.py 中 Home/Room/Device；'
                  '前端设备页；tests 设备用例', '300', '4', '6', '25%'],
         ['张钊洋', 'backend/app/services/energy.py、api/energy.py、api/dashboard.py；'
@@ -533,6 +533,7 @@ def build():
 
 if __name__ == '__main__':
     build()
+
 
 
 

@@ -1,4 +1,11 @@
-"""节能优化建议生成（规则引擎）。"""
+"""节能优化建议生成（规则引擎）。
+
+四类规则阈值（经示例数据调参）：
+- 峰谷转移：峰时占比 >= 25% 且峰时电量 >= 0.3 kWh
+- 待机功耗：待机功率 >= 2 W
+- 高耗能设备：空调/热水器/冰箱且占总用电 >= 20%
+- 定时策略：可控、已开定时、周电量 >= 1 kWh
+"""
 from datetime import datetime, timedelta
 
 from sqlalchemy import delete, select

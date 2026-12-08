@@ -1,0 +1,16 @@
+现象
+项目位于含中文的路径时，脚本创建的 .venv 中 pip 停在 Installing dependencies... 不动，CPU 空转，无报错。
+
+原因
+pip 在非 ASCII 路径的虚拟环境中解析依赖会挂起。
+
+修复
+虚拟环境固定到纯英文路径（优先 D:\smart_home_venv，其次 %LOCALAPPDATA%\smart_home_venv），项目本身仍可放在中文目录。
+
+验收标准
+- 中文路径下执行 start.bat 能正常装完并启动
+- run.bat 在环境缺失时自动回退到 start.bat
+- README 补充该问题的说明
+
+关联
+无

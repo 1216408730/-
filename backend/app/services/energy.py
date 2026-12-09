@@ -163,3 +163,5 @@ def window_stats(db: Session, home_id: int, hours: int) -> tuple[float, float]:
     kwh = sum(t.energy_kwh for t, _ in rows)
     cost = sum(t.energy_kwh * price_at(t.ts) for t, _ in rows)
     return round(kwh, 3), round(cost, 2)
+    # 负责人：张钊洋（能耗统计与电费）
+

@@ -123,3 +123,4 @@ def device_telemetry(
     return [
         TelemetryPoint(ts=r.ts, power_w=r.power_w, energy_kwh=r.energy_kwh) for r in rows
     ]
+# 负责人：胡文阔（家庭与设备管理模块）

@@ -90,33 +90,84 @@ def caption(doc, text):
     set_run(r, size=10.5, bold=True)
 
 
+def _set_cell_border(cell, **kwargs):
+    tcPr = cell._tc.get_or_add_tcPr()
+    borders = tcPr.find(qn("w:tcBorders"))
+    if borders is None:
+        borders = OxmlElement("w:tcBorders")
+        tcPr.append(borders)
+    for edge in ("top", "bottom"):
+        if edge in kwargs:
+            el = borders.find(qn(f"w:{edge}"))
+            if el is None:
+                el = OxmlElement(f"w:{edge}")
+                borders.append(el)
+            for key, val in kwargs[edge].items():
+                el.set(qn(f"w:{key}"), str(val))
+
+
 def table(doc, header, rows, widths, cap, size=9.5):
     caption(doc, cap)
     t = doc.add_table(rows=1, cols=len(header))
-    t.style = 'Table Grid'
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
+    t.autofit = False
+
+    tbl = t._tbl
+    tblPr = tbl.tblPr
+    borders = OxmlElement("w:tblBorders")
+    for edge in ("top", "left", "bottom", "right", "insideH", "insideV"):
+        el = OxmlElement(f"w:{edge}")
+        el.set(qn("w:val"), "none")
+        borders.append(el)
+    tblPr.append(borders)
+
+    layout = OxmlElement("w:tblLayout")
+    layout.set(qn("w:type"), "fixed")
+    tblPr.append(layout)
+
+    grid = tbl.find(qn("w:tblGrid"))
+    if grid is not None:
+        for gridCol, w in zip(grid.findall(qn("w:gridCol")), widths):
+            gridCol.set(qn("w:w"), str(int(w * 567)))
+
     hdr = t.rows[0].cells
     for i, h in enumerate(header):
-        hdr[i].text = ''
+        hdr[i].text = ""
         pp = hdr[i].paragraphs[0]
         pp.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        pp.paragraph_format.space_before = Pt(0)
-        pp.paragraph_format.space_after = Pt(0)
+        pp.paragraph_format.space_before = Pt(2)
+        pp.paragraph_format.space_after = Pt(2)
         r = pp.add_run(h)
         set_run(r, size=size, bold=True)
+
     for row in rows:
         cells = t.add_row().cells
         for i, v in enumerate(row):
-            cells[i].text = ''
+            cells[i].text = ""
             pp = cells[i].paragraphs[0]
             pp.alignment = WD_ALIGN_PARAGRAPH.CENTER if i == 0 else WD_ALIGN_PARAGRAPH.LEFT
-            pp.paragraph_format.space_before = Pt(0)
-            pp.paragraph_format.space_after = Pt(0)
-            r = pp.add_run(str(v).replace('`', ''))
+            pp.paragraph_format.space_before = Pt(2)
+            pp.paragraph_format.space_after = Pt(2)
+            r = pp.add_run(str(v).replace("`", ""))
             set_run(r, size=size)
+
     for row in t.rows:
         for i, w in enumerate(widths):
             row.cells[i].width = Cm(w)
+        trPr = row._tr.get_or_add_trPr()
+        trPr.append(OxmlElement("w:cantSplit"))
+
+    for row in t.rows[:-1]:
+        for cell in row.cells:
+            for p_ in cell.paragraphs:
+                p_.paragraph_format.keep_with_next = True
+
+    for cell in t.rows[0].cells:
+        _set_cell_border(cell, top={"val": "single", "sz": "12"})
+        _set_cell_border(cell, bottom={"val": "single", "sz": "6"})
+    for cell in t.rows[-1].cells:
+        _set_cell_border(cell, bottom={"val": "single", "sz": "12"})
+
     doc.add_paragraph()
 
 
@@ -517,7 +568,7 @@ def build():
 
     h2(doc, '3.1　仓库与目录结构')
     body(doc, '项目托管于 GitHub，仓库地址为 https://github.com/1216408730/-，默认分支 main。'
-              '截至 2026 年 12 月 10 日，仓库共 71 个文件、44 次提交，目录结构如下：')
+              '截至 2026 年 12 月 10 日，仓库共 71 个文件、45 次提交，目录结构如下：')
     table(doc, ['目录 / 文件', '内容'], [
         ['backend/', 'FastAPI 应用：api（路由）、services（统计与规则）、models、schemas、tests'],
         ['frontend/', 'Vue 3 + ECharts 静态页面，vendor 目录内置依赖，可离线运行'],
@@ -547,7 +598,7 @@ def build():
 
     h2(doc, '3.3　提交与贡献统计')
     body(doc, '提交记录按成员分布为：刘昌雨 15 次、宋俊杰 18 次（含文档提交与 3 次 PR 合并提交）、'
-              '胡文阔 6 次、张钊洋 5 次，合计 44 次。主要提交节选如表 14 所示。')
+              '胡文阔 6 次、张钊洋 5 次，合计 45 次。主要提交节选如表 14 所示。')
     table(doc, ['提交', '作者', '说明'], [
         ['4ebf200', '胡文阔', 'feat: 建立家庭、房间、设备与遥测数据模型'],
         ['47393ec', '胡文阔', 'feat: 设备增删改查、筛选与远程开关'],

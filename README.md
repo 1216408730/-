@@ -148,3 +148,12 @@ pytest -q
 （Mermaid 文本），可用 `npx @mermaid-js/mermaid-cli -i xxx.mmd -o xxx.png` 重新渲染。
 
 生成报告时这些图会自动嵌入（见 `docs/build_project_report.py`）。
+
+#团队成员
+| 成员 | 分工 |
+| ---- | ---- |
+| 刘昌雨（组长） | 前端页面、工程化与部署、报告统筹 |
+| 胡文阔 | 家庭与设备管理模块 |
+| 张利洋 | 能耗统计与电费计算 |
+| 宋俊杰 | 告警与节能优化建议 |
+

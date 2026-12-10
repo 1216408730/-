@@ -513,13 +513,13 @@ def build():
               '测试用例 12 条，文档 3 份。')
     table(doc, ['成员', '负责文件（主要）', '代码行数', '提交次数', '评审数', '工作量'], [
         ['刘昌雨', 'frontend/index.html、assets/app.js、assets/style.css；backend/app/main.py、db/、core/；'
-                 'Dockerfile、devcontainer、start.bat/run.bat；报告统稿', '580', '15', '8', '25%'],
+                 'Dockerfile、devcontainer、start.bat/run.bat；报告统稿', '580', '17', '8', '25%'],
         ['胡文阔', 'backend/app/api/homes.py、api/devices.py；models.py 中 Home/Room/Device；'
                  '前端设备页；tests 设备用例', '300', '6', '6', '25%'],
         ['张钊洋', 'backend/app/services/energy.py、api/energy.py、api/dashboard.py；'
                  '前端能耗页与图表；tests 能耗用例', '300', '5', '5', '25%'],
         ['宋俊杰', 'backend/app/services/optimizer.py、services/simulator.py、api/alerts.py、'
-                 'api/optimizations.py；前端告警与建议页；tests 告警用例', '410', '18', '6', '25%'],
+                 'api/optimizations.py；前端告警与建议页；tests 告警用例', '410', '20', '6', '25%'],
     ], [2.0, 7.8, 1.7, 1.7, 1.4, 1.4], '表 11　成员工作量统计', size=9)
     body(doc, '统计口径：代码行数按文件归属累计（不含空行与注释），提交次数与评审记录取自 GitHub 仓库（统计截至 2026 年 12 月 10 日 11:10，含网页端提交与 PR 合并提交）；'
               '四人工作量按“代码 + 文档 + 测试”折算约为 25% 均分。组长因额外承担迭代计划、代码评审与报告统稿，'
@@ -568,7 +568,7 @@ def build():
 
     h2(doc, '3.1　仓库与目录结构')
     body(doc, '项目托管于 GitHub，仓库地址为 https://github.com/1216408730/-，默认分支 main。'
-              '截至 2026 年 12 月 10 日，仓库共 71 个文件、45 次提交，目录结构如下：')
+              '截至 2026 年 12 月 10 日，仓库共 75 个文件、48 次提交，目录结构如下：')
     table(doc, ['目录 / 文件', '内容'], [
         ['backend/', 'FastAPI 应用：api（路由）、services（统计与规则）、models、schemas、tests'],
         ['frontend/', 'Vue 3 + ECharts 静态页面，vendor 目录内置依赖，可离线运行'],
@@ -589,7 +589,7 @@ def build():
     figure(doc, os.path.join(DOCS, 'screenshots', 'repo_01_issues.png'),
            '图 10　Issue 列表（8 项任务全部关闭并标注负责人）', 14.5)
 
-    body(doc, '三个模块分别通过 Pull Request 完成合并，每个 PR 均有变更说明、关联 Issue 与评审记录，'
+    body(doc, '三个模块分别通过 Pull Request 完成合并，每个 PR 均有变更说明、关联 Issue 与评审记录；此外，刘昌雨通过分支合并（commit cf2e5b3）将团队成员与分工补充进 README。'
               '其中两个 PR 获得了另一名成员的 Approve。')
     figure(doc, os.path.join(DOCS, 'screenshots', 'repo_02_pulls.png'),
            '图 11　Pull Request 列表（三个模块均已完成评审并合并）', 14.5)
@@ -597,8 +597,8 @@ def build():
            '图 12　Pull Request 评审记录（含评审意见与 Approve）', 14.5)
 
     h2(doc, '3.3　提交与贡献统计')
-    body(doc, '提交记录按成员分布为：刘昌雨 15 次、宋俊杰 18 次（含文档提交与 3 次 PR 合并提交）、'
-              '胡文阔 6 次、张钊洋 5 次，合计 45 次。主要提交节选如表 14 所示。')
+    body(doc, '提交记录按成员分布为：刘昌雨 17 次、宋俊杰 20 次（含文档提交与多次合并提交）、'
+              '胡文阔 6 次、张钊洋 5 次，合计 48 次。主要提交节选如表 14 所示。')
     table(doc, ['提交', '作者', '说明'], [
         ['4ebf200', '胡文阔', 'feat: 建立家庭、房间、设备与遥测数据模型'],
         ['47393ec', '胡文阔', 'feat: 设备增删改查、筛选与远程开关'],
@@ -607,6 +607,7 @@ def build():
         ['e8eb39b', '刘昌雨', 'feat: 前端交互逻辑与五个功能页面'],
         ['b4d93e5', '刘昌雨', 'chore: 一键启动脚本、Docker 与 devcontainer'],
         ['1544a1d', '刘昌雨', 'docs: 系统截图、UML 图与报告生成脚本'],
+        ['cf2e5b3', '刘昌雨', 'Merge pull request #12：README 补充团队成员与分工'],
     ], [2.2, 2.4, 11.4], '表 15　主要提交记录（节选）')
 
     body(doc, 'GitHub 的 Contributors 页面按账号统计提交数（默认不含合并提交），'

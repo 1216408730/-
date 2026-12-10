@@ -464,13 +464,13 @@ def build():
         ['刘昌雨', 'frontend/index.html、assets/app.js、assets/style.css；backend/app/main.py、db/、core/；'
                  'Dockerfile、devcontainer、start.bat/run.bat；报告统稿', '580', '15', '8', '25%'],
         ['胡文阔', 'backend/app/api/homes.py、api/devices.py；models.py 中 Home/Room/Device；'
-                 '前端设备页；tests 设备用例', '300', '4', '6', '25%'],
+                 '前端设备页；tests 设备用例', '300', '6', '6', '25%'],
         ['张钊洋', 'backend/app/services/energy.py、api/energy.py、api/dashboard.py；'
-                 '前端能耗页与图表；tests 能耗用例', '300', '4', '5', '25%'],
+                 '前端能耗页与图表；tests 能耗用例', '300', '5', '5', '25%'],
         ['宋俊杰', 'backend/app/services/optimizer.py、services/simulator.py、api/alerts.py、'
-                 'api/optimizations.py；前端告警与建议页；tests 告警用例', '410', '6', '6', '25%'],
+                 'api/optimizations.py；前端告警与建议页；tests 告警用例', '410', '14', '6', '25%'],
     ], [2.0, 7.8, 1.7, 1.7, 1.4, 1.4], '表 11　成员工作量统计', size=9)
-    body(doc, '统计口径：代码行数按文件归属累计（不含空行与注释），提交次数与评审记录取自 GitHub 仓库；'
+    body(doc, '统计口径：代码行数按文件归属累计（不含空行与注释），提交次数与评审记录取自 GitHub 仓库（统计截至 2026 年 12 月 10 日，含网页端提交与 PR 合并提交）；'
               '四人工作量按“代码 + 文档 + 测试”折算约为 25% 均分。组长因额外承担迭代计划、代码评审与报告统稿，'
               '按课程规则另行加 2–4 分。')
     body(doc, '从模块难度看，告警与优化建议涉及规则设计与阈值调试，代码量偏大；前端与工程化涉及页面联调、'

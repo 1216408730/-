@@ -468,9 +468,9 @@ def build():
         ['张钊洋', 'backend/app/services/energy.py、api/energy.py、api/dashboard.py；'
                  '前端能耗页与图表；tests 能耗用例', '300', '5', '5', '25%'],
         ['宋俊杰', 'backend/app/services/optimizer.py、services/simulator.py、api/alerts.py、'
-                 'api/optimizations.py；前端告警与建议页；tests 告警用例', '410', '14', '6', '25%'],
+                 'api/optimizations.py；前端告警与建议页；tests 告警用例', '410', '18', '6', '25%'],
     ], [2.0, 7.8, 1.7, 1.7, 1.4, 1.4], '表 11　成员工作量统计', size=9)
-    body(doc, '统计口径：代码行数按文件归属累计（不含空行与注释），提交次数与评审记录取自 GitHub 仓库（统计截至 2026 年 12 月 10 日，含网页端提交与 PR 合并提交）；'
+    body(doc, '统计口径：代码行数按文件归属累计（不含空行与注释），提交次数与评审记录取自 GitHub 仓库（统计截至 2026 年 12 月 10 日 11:10，含网页端提交与 PR 合并提交）；'
               '四人工作量按“代码 + 文档 + 测试”折算约为 25% 均分。组长因额外承担迭代计划、代码评审与报告统稿，'
               '按课程规则另行加 2–4 分。')
     body(doc, '从模块难度看，告警与优化建议涉及规则设计与阈值调试，代码量偏大；前端与工程化涉及页面联调、'
@@ -514,8 +514,40 @@ def build():
     ], [1.4, 5.6, 5.0, 5.0], '表 13　提示词迭代记录（节选）', size=9)
 
     h1(doc, '附录 3　GitHub 使用记录')
-    body(doc, '仓库结构：backend/（FastAPI 应用）、frontend/（Vue 静态页）、docs/（需求、设计、接口文档与截图）、'
-              '.devcontainer/（Codespaces 配置）、Dockerfile 与 docker-compose.yml。')
+
+    h2(doc, '3.1　仓库与目录结构')
+    body(doc, '项目托管于 GitHub，仓库地址为 https://github.com/1216408730/-，默认分支 main。'
+              '截至 2026 年 12 月 10 日，仓库共 71 个文件、44 次提交，目录结构如下：')
+    table(doc, ['目录 / 文件', '内容'], [
+        ['backend/', 'FastAPI 应用：api（路由）、services（统计与规则）、models、schemas、tests'],
+        ['frontend/', 'Vue 3 + ECharts 静态页面，vendor 目录内置依赖，可离线运行'],
+        ['docs/', '需求、设计、接口文档，UML 图与系统截图'],
+        ['issues/', '8 个 Issue 的正文模板（便于复现任务登记过程）'],
+        ['report/', '项目实践报告（docx 与 pdf）'],
+        ['.devcontainer/', 'Codespaces 开发容器配置'],
+        ['Dockerfile / docker-compose.yml', '容器化部署'],
+        ['start.bat / run.bat / start.sh', '一键启动脚本'],
+    ], [5.2, 10.0], '表 14　仓库目录结构')
+
+    h2(doc, '3.2　协作流程与记录')
+    body(doc, '团队按“Issue 拆任务 → 特性分支开发 → Pull Request 评审 → 合并回 main”的流程协作：'
+              '① 将 8 个模块任务登记为 Issue 并标注负责人，完成后关闭；'
+              '② 每位成员在自己的特性分支上提交改动；'
+              '③ 通过 Pull Request 提交合并申请，由另一名成员在 Files changed 中留下评审意见并 Approve；'
+              '④ 合并后删除特性分支，保持分支列表整洁。全过程可在仓库的 Issues 与 Pull requests 页面追溯。')
+    figure(doc, os.path.join(DOCS, 'screenshots', 'repo_01_issues.png'),
+           '图 10　Issue 列表（8 项任务全部关闭并标注负责人）', 14.5)
+
+    body(doc, '三个模块分别通过 Pull Request 完成合并，每个 PR 均有变更说明、关联 Issue 与评审记录，'
+              '其中两个 PR 获得了另一名成员的 Approve。')
+    figure(doc, os.path.join(DOCS, 'screenshots', 'repo_02_pulls.png'),
+           '图 11　Pull Request 列表（三个模块均已完成评审并合并）', 14.5)
+    figure(doc, os.path.join(DOCS, 'screenshots', 'repo_03_pr_detail.png'),
+           '图 12　Pull Request 评审记录（含评审意见与 Approve）', 14.5)
+
+    h2(doc, '3.3　提交与贡献统计')
+    body(doc, '提交记录按成员分布为：刘昌雨 15 次、宋俊杰 18 次（含文档提交与 3 次 PR 合并提交）、'
+              '胡文阔 6 次、张钊洋 5 次，合计 44 次。主要提交节选如表 14 所示。')
     table(doc, ['提交', '作者', '说明'], [
         ['4ebf200', '胡文阔', 'feat: 建立家庭、房间、设备与遥测数据模型'],
         ['47393ec', '胡文阔', 'feat: 设备增删改查、筛选与远程开关'],
@@ -524,8 +556,18 @@ def build():
         ['e8eb39b', '刘昌雨', 'feat: 前端交互逻辑与五个功能页面'],
         ['b4d93e5', '刘昌雨', 'chore: 一键启动脚本、Docker 与 devcontainer'],
         ['1544a1d', '刘昌雨', 'docs: 系统截图、UML 图与报告生成脚本'],
-    ], [2.2, 2.4, 11.4], '表 14　主要提交记录（节选）')
-    note(doc, '请补充：仓库地址、成员 GitHub 账号、Issue/PR 记录截图，以及 Codespaces 启动截图。')
+    ], [2.2, 2.4, 11.4], '表 15　主要提交记录（节选）')
+
+    body(doc, 'GitHub 的 Contributors 页面按账号统计提交数（默认不含合并提交），'
+              '图中 1216408730、18804256232、562QAQ 分别对应宋俊杰、胡文阔、张钊洋三个账号。')
+    figure(doc, os.path.join(DOCS, 'screenshots', 'repo_04_contributors.png'),
+           '图 13　Contributors 贡献统计', 14.5)
+
+    h2(doc, '3.4　说明')
+    body(doc, 'Contributors 页面只统计与 GitHub 账号关联的提交。刘昌雨的 15 次提交使用本地占位邮箱，'
+              '尚未与账号关联，因此不出现在该图中，但其提交完整保留在仓库历史中，可通过 '
+              'git log --author="刘昌雨" 查询。仓库根目录提供了 .mailmap 文件，用于将占位邮箱映射到成员账号，'
+              '保证协作记录可追溯。')
 
     out = _save_with_fallback(doc, OUT)
     print('saved:', out)

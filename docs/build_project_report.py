@@ -519,7 +519,7 @@ def build():
         ['张钊洋', 'backend/app/services/energy.py、api/energy.py、api/dashboard.py；'
                  '前端能耗页与图表；tests 能耗用例', '300', '5', '5', '25%'],
         ['宋俊杰', 'backend/app/services/optimizer.py、services/simulator.py、api/alerts.py、'
-                 'api/optimizations.py；前端告警与建议页；tests 告警用例', '410', '20', '6', '25%'],
+                 'api/optimizations.py；前端告警与建议页；tests 告警用例', '410', '21', '6', '25%'],
     ], [2.0, 7.8, 1.7, 1.7, 1.4, 1.4], '表 11　成员工作量统计', size=9)
     body(doc, '统计口径：代码行数按文件归属累计（不含空行与注释），提交次数与评审记录取自 GitHub 仓库（统计截至 2026 年 12 月 10 日 11:10，含网页端提交与 PR 合并提交）；'
               '四人工作量按“代码 + 文档 + 测试”折算约为 25% 均分。组长因额外承担迭代计划、代码评审与报告统稿，'
@@ -568,7 +568,7 @@ def build():
 
     h2(doc, '3.1　仓库与目录结构')
     body(doc, '项目托管于 GitHub，仓库地址为 https://github.com/1216408730/-，默认分支 main。'
-              '截至 2026 年 12 月 10 日，仓库共 75 个文件、48 次提交，目录结构如下：')
+              '截至 2026 年 12 月 10 日，仓库共 75 个文件、49 次提交，目录结构如下：')
     table(doc, ['目录 / 文件', '内容'], [
         ['backend/', 'FastAPI 应用：api（路由）、services（统计与规则）、models、schemas、tests'],
         ['frontend/', 'Vue 3 + ECharts 静态页面，vendor 目录内置依赖，可离线运行'],
@@ -597,8 +597,8 @@ def build():
            '图 12　Pull Request 评审记录（含评审意见与 Approve）', 14.5)
 
     h2(doc, '3.3　提交与贡献统计')
-    body(doc, '提交记录按成员分布为：刘昌雨 17 次、宋俊杰 20 次（含文档提交与多次合并提交）、'
-              '胡文阔 6 次、张钊洋 5 次，合计 48 次。主要提交节选如表 14 所示。')
+    body(doc, '提交记录按成员分布为：刘昌雨 17 次、宋俊杰 21 次（含文档提交与多次合并提交）、'
+              '胡文阔 6 次、张钊洋 5 次，合计 49 次。主要提交节选如表 14 所示。')
     table(doc, ['提交', '作者', '说明'], [
         ['4ebf200', '胡文阔', 'feat: 建立家庭、房间、设备与遥测数据模型'],
         ['47393ec', '胡文阔', 'feat: 设备增删改查、筛选与远程开关'],
@@ -613,13 +613,14 @@ def build():
     body(doc, 'GitHub 的 Contributors 页面按账号统计提交数（默认不含合并提交），'
               '图中 1216408730、18804256232、562QAQ 分别对应宋俊杰、胡文阔、张钊洋三个账号。')
     figure(doc, os.path.join(DOCS, 'screenshots', 'repo_04_contributors.png'),
-           '图 13　Contributors 贡献统计', 14.5)
+           '图 13　Contributors 贡献统计（4 名成员）', 9.5)
 
     h2(doc, '3.4　说明')
-    body(doc, 'Contributors 页面只统计与 GitHub 账号关联的提交。刘昌雨的 15 次提交使用本地占位邮箱，'
-              '尚未与账号关联，因此不出现在该图中，但其提交完整保留在仓库历史中，可通过 '
-              'git log --author="刘昌雨" 查询。仓库根目录提供了 .mailmap 文件，用于将占位邮箱映射到成员账号，'
-              '保证协作记录可追溯。')
+    body(doc, '仓库首页的 Contributors 卡片显示 4 名成员均已与 GitHub 账号关联：1216408730（宋俊杰）、'
+              'liuchangyu381-lang（刘昌雨）、18804256232（胡文阔）、562QAQ（张钊洋）。'
+              'Insights 页面按周聚合的贡献图存在缓存，数据截止到上一个完整周，新提交的成员通常延迟一天才出现，'
+              '因此本附录以仓库首页的 Contributors 卡片作为佐证。仓库根目录另提供 .mailmap 文件，'
+              '把早期提交中的占位邮箱映射到成员账号，保证协作记录可追溯。')
 
     out = _save_with_fallback(doc, OUT)
     print('saved:', out)
